@@ -1,7 +1,5 @@
 # Icons
 
-Export `icon.svg` to PNG at 16×16, 48×48, and 128×128 and save as
-`icon16.png`, `icon48.png`, `icon128.png` in this folder.
+Keep `icon.svg` as the editable source. Export it to PNG at 16×16, 32×32, 48×48, and 128×128, matching both icon maps in `manifest.json`.
 
-Any SVG-to-PNG tool works: Inkscape, Figma, or online converters.
-Required before uploading to the Chrome Web Store.
+Run `node scripts/validate-package.mjs` from the repository root before packaging. Only the PNG files belong in the Chrome Web Store ZIP.

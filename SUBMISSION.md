@@ -74,3 +74,7 @@ triggers an action on, and only in the one flow above.
   (`/ghost-checker`, `/profile-audit`) alongside CV Studio
   (`/cvbuilder`) — this is why `storage` and the `https://yoxon.co/*` host
   permission are no longer requested.
+
+## Packaging qualification
+
+Run `node scripts/validate-package.mjs` from the source checkout before creating a store ZIP. It validates Manifest V3, the existing permission baseline, referenced JavaScript syntax and PNG icon dimensions, and prints the nine runtime files to package. Do not include development scripts, dependencies, icon source SVG, or this document in the upload. This is static validation only; load the unpacked extension in Chrome and verify the LinkedIn click flow and popup after YOXON maintenance ends.
