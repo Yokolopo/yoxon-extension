@@ -63,9 +63,9 @@ triggers an action on, and only in the one flow above.
 
 ## Notes
 
-- `background.js` exists in the source tree but is not referenced by
-  `manifest.json` (no `"background"` key) and contains no logic — it is
-  excluded from the upload zip.
+- No `background.js` is tracked, and `manifest.json` does not declare a
+  background service worker. Package only the manifest, runtime JavaScript,
+  CSS, popup HTML and the referenced PNG icons for the store upload.
 - No source maps or build tooling are used; `dist/` is a straight copy of
   the runtime files.
 - v1.3.0 removed the popup's Ghost Job Checker (in-popup fetch) and
@@ -74,3 +74,7 @@ triggers an action on, and only in the one flow above.
   (`/ghost-checker`, `/profile-audit`) alongside CV Studio
   (`/cvbuilder`) — this is why `storage` and the `https://yoxon.co/*` host
   permission are no longer requested.
+
+## Packaging qualification
+
+Run `node scripts/validate-package.mjs` from the source checkout before creating a store ZIP. It validates Manifest V3, the existing permission baseline, referenced JavaScript syntax and PNG icon dimensions, and prints the nine runtime files to package. Do not include development scripts, dependencies, icon source SVG, or this document in the upload. This is static validation only; load the unpacked extension in Chrome and verify the LinkedIn click flow and popup after YOXON maintenance ends.
